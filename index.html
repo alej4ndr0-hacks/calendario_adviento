@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1226">
+  <title>Calendario de Adviento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Caveat:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Nieve que cae sobre todo (se dibuja con JavaScript) -->
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <button id="musica-portada" class="musica-portada" type="button" aria-label="Música de fondo" hidden>♪</button>
+
+  <!-- ============ PANTALLA 1: ENTRADA ============ -->
+  <section id="entrada" class="pantalla activa">
+    <div id="estrellas" class="estrellas" aria-hidden="true"></div>
+    <div class="luna" aria-hidden="true"></div>
+    <div id="luces-entrada" class="luces" aria-hidden="true"></div>
+    <div id="bolas" class="bolas" aria-hidden="true"></div>
+
+    <!-- Santa en su trineo cruzando el cielo -->
+    <div class="trineo" aria-hidden="true"><div class="trineo-vaiven">
+      <svg viewBox="0 0 400 80">
+        <path class="riendas" d="M118 50 C 160 44, 200 46, 236 40 C 270 36, 300 40, 330 36" stroke="#e8c46a" stroke-width="1.6" fill="none"/>
+        <g fill="none" stroke="#f3e6c8" stroke-width="2" opacity=".85" class="estela">
+          <path d="M0 62 q14 -4 28 0 q14 4 28 0" /><path d="M10 54 q10 -3 20 0" />
+        </g>
+        <!-- trineo -->
+        <path d="M44 66 h70 q14 0 16 -12" stroke="#e8c46a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M50 66 v-6 M100 66 v-6" stroke="#e8c46a" stroke-width="2.5"/>
+        <path d="M40 34 q-4 22 12 26 h52 q14 -2 18 -22 q-8 6 -22 6 h-46 q-8 0 -14 -10z" fill="#c0283a"/>
+        <path d="M44 40 q4 10 14 12 h40" stroke="#ffd36a" stroke-width="2" fill="none"/>
+        <!-- saco -->
+        <path d="M44 34 q-6 -18 8 -22 q10 -2 14 8 q4 10 -4 16z" fill="#7a4a2a"/>
+        <circle cx="54" cy="14" r="3" fill="#2f6f4f"/><rect x="58" y="16" width="7" height="7" fill="#e0b040" transform="rotate(15 61 19)"/>
+        <!-- Santa -->
+        <path d="M70 34 q2 -20 16 -20 q14 0 16 20z" fill="#d42c3c"/>
+        <path d="M70 34 h32" stroke="#fff" stroke-width="4"/>
+        <circle cx="86" cy="10" r="7" fill="#f2c7a5"/>
+        <path d="M79 10 q7 14 14 0 q-2 8 -7 9 q-5 -1 -7 -9z" fill="#fff"/>
+        <path d="M78 6 q8 -14 18 -2 q4 2 8 -2" fill="#d42c3c"/>
+        <circle cx="104" cy="3" r="3" fill="#fff"/>
+        <path d="M78 6 h16" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M100 24 q10 4 18 0" stroke="#d42c3c" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <!-- renos -->
+<g transform="translate(124 0)" class="reno"><path d="M4 40 q10 -10 26 -6 q6 -6 10 -14 l4 2 q-2 8 -6 14 q4 6 2 14" fill="#8a5a36"/><ellipse cx="20" cy="38" rx="17" ry="8" fill="#8a5a36"/><path class="pata1" d="M8 44 l-6 12 M12 44 l-2 13" stroke="#5e3a20" stroke-width="3" stroke-linecap="round"/><path class="pata2" d="M28 44 l4 12 M32 43 l8 11" stroke="#5e3a20" stroke-width="3" stroke-linecap="round"/><path d="M2 36 q-6 -2 -4 4" stroke="#8a5a36" stroke-width="3" fill="none"/><circle cx="44" cy="19" r="6" fill="#8a5a36"/><path d="M42 13 q-2 -8 -8 -10 M42 12 q0 -6 -4 -8 M46 13 q4 -8 10 -9 M47 12 q2 -5 6 -6" stroke="#c9a77a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="45" cy="17.5" r="1.2" fill="#1b1b1b"/><circle cx="50" cy="20" r="2.2" fill="#3a2414"/><path d="M18 31 q4 4 10 2" stroke="#c0354a" stroke-width="3" fill="none"/></g><g transform="translate(178 0)" class="reno"><path d="M4 40 q10 -10 26 -6 q6 -6 10 -14 l4 2 q-2 8 -6 14 q4 6 2 14" fill="#8a5a36"/><ellipse cx="20" cy="38" rx="17" ry="8" fill="#8a5a36"/><path class="pata1" d="M8 44 l-6 12 M12 44 l-2 13" stroke="#5e3a20" stroke-width="3" stroke-linecap="round"/><path class="pata2" d="M28 44 l4 12 M32 43 l8 11" stroke="#5e3a20" stroke-width="3" stroke-linecap="round"/><path d="M2 36 q-6 -2 -4 4" stroke="#8a5a36" stroke-width="3" fill="none"/><circle cx="44" cy="19" r="6" fill="#8a5a36"/><path d="M42 13 q-2 -8 -8 -10 M42 12 q0 -6 -4 -8 M46 13 q4 -8 10 -9 M47 12 q2 -5 6 -6" stroke="#c9a77a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="45" cy="17.5" r="1.2" fill="#1b1b1b"/><circle cx="50" cy="20" r="2.2" fill="#3a2414"/><path d="M18 31 q4 4 10 2" stroke="#c0354a" stroke-width="3" fill="none"/></g><g transform="translate(232 0)" class="reno"><path d="M4 40 q10 -10 26 -6 q6 -6 10 -14 l4 2 q-2 8 -6 14 q4 6 2 14" fill="#8a5a36"/><ellipse cx="20" cy="38" rx="17" ry="8" fill="#8a5a36"/><path class="pata1" d="M8 44 l-6 12 M12 44 l-2 13" stroke="#5e3a20" stroke-width="3" stroke-linecap="round"/><path class="pata2" d="M28 44 l4 12 M32 43 l8 11" stroke="#5e3a20" stroke-width="3" stroke-linecap="round"/><path d="M2 36 q-6 -2 -4 4" stroke="#8a5a36" stroke-width="3" fill="none"/><circle cx="44" cy="19" r="6" fill="#8a5a36"/><path d="M42 13 q-2 -8 -8 -10 M42 12 q0 -6 -4 -8 M46 13 q4 -8 10 -9 M47 12 q2 -5 6 -6" stroke="#c9a77a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="45" cy="17.5" r="1.2" fill="#1b1b1b"/><circle cx="50" cy="20" r="2.2" fill="#3a2414"/><path d="M18 31 q4 4 10 2" stroke="#c0354a" stroke-width="3" fill="none"/></g><g transform="translate(286 0)" class="reno"><path d="M4 40 q10 -10 26 -6 q6 -6 10 -14 l4 2 q-2 8 -6 14 q4 6 2 14" fill="#8a5a36"/><ellipse cx="20" cy="38" rx="17" ry="8" fill="#8a5a36"/><path class="pata1" d="M8 44 l-6 12 M12 44 l-2 13" stroke="#5e3a20" stroke-width="3" stroke-linecap="round"/><path class="pata2" d="M28 44 l4 12 M32 43 l8 11" stroke="#5e3a20" stroke-width="3" stroke-linecap="round"/><path d="M2 36 q-6 -2 -4 4" stroke="#8a5a36" stroke-width="3" fill="none"/><circle cx="44" cy="19" r="6" fill="#8a5a36"/><path d="M42 13 q-2 -8 -8 -10 M42 12 q0 -6 -4 -8 M46 13 q4 -8 10 -9 M47 12 q2 -5 6 -6" stroke="#c9a77a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="45" cy="17.5" r="1.2" fill="#1b1b1b"/><circle class="nariz-roja" cx="50" cy="20" r="3.4" fill="#ff2a3d"/><path d="M18 31 q4 4 10 2" stroke="#c0354a" stroke-width="3" fill="none"/></g>
+      </svg>
+    </div></div>
+
+    <div class="escena">
+      <p class="etiqueta">Navidad <span data-anio></span></p>
+
+      <div class="sobre" id="sobre" aria-hidden="true">
+        <div class="sobre-atras"></div>
+        <div class="carta">
+          <span class="carta-de">De <span data-remitente></span></span>
+          <span class="carta-para">Para <span data-nombre></span></span>
+          <span class="carta-corazon">&#10084;&#xFE0E;</span>
+        </div>
+        <div class="sobre-frente"></div>
+        <div class="sobre-solapa"></div>
+        <div class="sello">&#10084;&#xFE0E;</div>
+      </div>
+
+      <h1 class="titulo-entrada">Un poquito de cariño para ti.</h1>
+      <p class="para-quien">Para <span data-nombre></span></p>
+
+      <button id="btn-abrir" class="boton">Aceptar mi regalo</button>
+      <button id="btn-omitir" class="enlace">Omitir animación</button>
+    </div>
+
+    <!-- Taza de chocolate caliente -->
+    <div class="taza" aria-hidden="true">
+      <svg viewBox="0 0 220 220">
+        <defs>
+          <linearGradient id="gTaza" x1="0" x2="1">
+            <stop offset="0" stop-color="#9e2236"/>
+            <stop offset=".55" stop-color="#c0354a"/>
+            <stop offset="1" stop-color="#7c1626"/>
+          </linearGradient>
+          <radialGradient id="gChoco" cx=".45" cy=".4" r=".7">
+            <stop offset="0" stop-color="#8a5235"/>
+            <stop offset="1" stop-color="#4a2618"/>
+          </radialGradient>
+        </defs>
+        <g class="vapor" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+          <path class="v1" d="M82 78 C 70 62, 94 52, 82 34 C 74 22, 88 14, 82 4"/>
+          <path class="v2" d="M108 76 C 96 58, 120 48, 108 30 C 100 18, 114 10, 108 0"/>
+          <path class="v3" d="M134 78 C 122 62, 146 52, 134 34 C 126 22, 140 14, 134 4"/>
+        </g>
+        <ellipse cx="108" cy="198" rx="88" ry="14" fill="#e8dcc4"/>
+        <ellipse cx="108" cy="195" rx="70" ry="9" fill="#f6eedd"/>
+        <path d="M160 110 c 40 -2, 42 56, 0 58" stroke="#8a1c2e" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M48 92 h120 v62 c0 26 -24 40 -60 40 c-36 0 -60 -14 -60 -40 z" fill="url(#gTaza)"/>
+        <g fill="#f6eedd" opacity=".9">
+          <circle cx="70" cy="124" r="3"/><circle cx="96" cy="150" r="2.5"/><circle cx="146" cy="128" r="3"/>
+          <circle cx="128" cy="168" r="2.5"/><circle cx="66" cy="160" r="2"/>
+        </g>
+        <path d="M108 160 c-14 -10 -20 -16 -20 -24 a10 10 0 0 1 20 -2 a10 10 0 0 1 20 2 c0 8 -6 14 -20 24z" fill="#f6eedd"/>
+        <ellipse cx="108" cy="92" rx="60" ry="13" fill="#f3e6cc"/>
+        <ellipse cx="108" cy="94" rx="53" ry="9.5" fill="url(#gChoco)"/>
+        <g fill="#fffaf2" stroke="#ead9c0" stroke-width="1">
+          <rect x="80" y="84" width="16" height="13" rx="4" transform="rotate(-12 88 90)"/>
+          <rect x="100" y="80" width="17" height="14" rx="4" transform="rotate(8 108 87)"/>
+          <rect x="120" y="86" width="15" height="12" rx="4" transform="rotate(-6 128 92)"/>
+        </g>
+      </svg>
+    </div>
+
+
+    <!-- Arbolitos y pingüinos -->
+    <div class="bosque" aria-hidden="true">
+      <svg class="pino" viewBox="0 0 60 90" style="left:2%;height:110px"><path d="M30 2 L50 34 H40 L56 58 H44 L58 82 H2 L16 58 H4 L20 34 H10 Z" fill="#1d4a34"/><path d="M30 2 L38 15 Q30 19 22 15 Z M20 34 H40 Q30 40 20 34 Z M16 58 H44 Q30 64 16 58 Z M2 82 H58 Q30 88 2 82Z" fill="#f4f7fb" opacity=".92"/><rect x="26" y="82" width="8" height="8" fill="#5b3a22"/></svg><svg class="pino" viewBox="0 0 60 90" style="left:9%;height:80px"><path d="M30 2 L50 34 H40 L56 58 H44 L58 82 H2 L16 58 H4 L20 34 H10 Z" fill="#1d4a34"/><path d="M30 2 L38 15 Q30 19 22 15 Z M20 34 H40 Q30 40 20 34 Z M16 58 H44 Q30 64 16 58 Z M2 82 H58 Q30 88 2 82Z" fill="#f4f7fb" opacity=".92"/><rect x="26" y="82" width="8" height="8" fill="#5b3a22"/></svg><svg class="pino" viewBox="0 0 60 90" style="left:21%;height:96px"><path d="M30 2 L50 34 H40 L56 58 H44 L58 82 H2 L16 58 H4 L20 34 H10 Z" fill="#1d4a34"/><path d="M30 2 L38 15 Q30 19 22 15 Z M20 34 H40 Q30 40 20 34 Z M16 58 H44 Q30 64 16 58 Z M2 82 H58 Q30 88 2 82Z" fill="#f4f7fb" opacity=".92"/><rect x="26" y="82" width="8" height="8" fill="#5b3a22"/><path d="M30 -6 l2.4 5 5.4 .6 -4 3.6 1.2 5.4 -5 -2.8 -5 2.8 1.2 -5.4 -4 -3.6 5.4 -.6z" fill="#ffd36a" class="pino-estrella"/><circle cx="24" cy="40" r="2" fill="#ff5d73"/><circle cx="36" cy="52" r="2" fill="#ffd36a"/><circle cx="22" cy="66" r="2" fill="#8fd6ff"/><circle cx="40" cy="72" r="2" fill="#ff5d73"/></svg><svg class="pino" viewBox="0 0 60 90" style="left:27%;height:66px"><path d="M30 2 L50 34 H40 L56 58 H44 L58 82 H2 L16 58 H4 L20 34 H10 Z" fill="#1d4a34"/><path d="M30 2 L38 15 Q30 19 22 15 Z M20 34 H40 Q30 40 20 34 Z M16 58 H44 Q30 64 16 58 Z M2 82 H58 Q30 88 2 82Z" fill="#f4f7fb" opacity=".92"/><rect x="26" y="82" width="8" height="8" fill="#5b3a22"/></svg><svg class="pino" viewBox="0 0 60 90" style="left:47%;height:72px"><path d="M30 2 L50 34 H40 L56 58 H44 L58 82 H2 L16 58 H4 L20 34 H10 Z" fill="#1d4a34"/><path d="M30 2 L38 15 Q30 19 22 15 Z M20 34 H40 Q30 40 20 34 Z M16 58 H44 Q30 64 16 58 Z M2 82 H58 Q30 88 2 82Z" fill="#f4f7fb" opacity=".92"/><rect x="26" y="82" width="8" height="8" fill="#5b3a22"/></svg><svg class="pino" viewBox="0 0 60 90" style="left:66%;height:88px"><path d="M30 2 L50 34 H40 L56 58 H44 L58 82 H2 L16 58 H4 L20 34 H10 Z" fill="#1d4a34"/><path d="M30 2 L38 15 Q30 19 22 15 Z M20 34 H40 Q30 40 20 34 Z M16 58 H44 Q30 64 16 58 Z M2 82 H58 Q30 88 2 82Z" fill="#f4f7fb" opacity=".92"/><rect x="26" y="82" width="8" height="8" fill="#5b3a22"/></svg><svg class="pino" viewBox="0 0 60 90" style="left:73%;height:120px"><path d="M30 2 L50 34 H40 L56 58 H44 L58 82 H2 L16 58 H4 L20 34 H10 Z" fill="#1d4a34"/><path d="M30 2 L38 15 Q30 19 22 15 Z M20 34 H40 Q30 40 20 34 Z M16 58 H44 Q30 64 16 58 Z M2 82 H58 Q30 88 2 82Z" fill="#f4f7fb" opacity=".92"/><rect x="26" y="82" width="8" height="8" fill="#5b3a22"/><path d="M30 -6 l2.4 5 5.4 .6 -4 3.6 1.2 5.4 -5 -2.8 -5 2.8 1.2 -5.4 -4 -3.6 5.4 -.6z" fill="#ffd36a" class="pino-estrella"/><circle cx="24" cy="40" r="2" fill="#ff5d73"/><circle cx="36" cy="52" r="2" fill="#ffd36a"/><circle cx="22" cy="66" r="2" fill="#8fd6ff"/><circle cx="40" cy="72" r="2" fill="#ff5d73"/></svg><svg class="pino" viewBox="0 0 60 90" style="left:81%;height:78px"><path d="M30 2 L50 34 H40 L56 58 H44 L58 82 H2 L16 58 H4 L20 34 H10 Z" fill="#1d4a34"/><path d="M30 2 L38 15 Q30 19 22 15 Z M20 34 H40 Q30 40 20 34 Z M16 58 H44 Q30 64 16 58 Z M2 82 H58 Q30 88 2 82Z" fill="#f4f7fb" opacity=".92"/><rect x="26" y="82" width="8" height="8" fill="#5b3a22"/></svg><svg class="pino" viewBox="0 0 60 90" style="left:93%;height:100px"><path d="M30 2 L50 34 H40 L56 58 H44 L58 82 H2 L16 58 H4 L20 34 H10 Z" fill="#1d4a34"/><path d="M30 2 L38 15 Q30 19 22 15 Z M20 34 H40 Q30 40 20 34 Z M16 58 H44 Q30 64 16 58 Z M2 82 H58 Q30 88 2 82Z" fill="#f4f7fb" opacity=".92"/><rect x="26" y="82" width="8" height="8" fill="#5b3a22"/></svg>
+      <svg class="pinguino pg-a" viewBox="0 0 60 80" style="left:35%"><g class="pg-cuerpo"><ellipse cx="30" cy="48" rx="20" ry="26" fill="#1f2433"/><ellipse cx="30" cy="52" rx="13" ry="20" fill="#fbfbff"/><circle cx="30" cy="22" r="14" fill="#1f2433"/><ellipse cx="30" cy="25" rx="9" ry="8" fill="#fbfbff"/><circle cx="26" cy="21" r="2" fill="#1f2433"/><circle cx="34" cy="21" r="2" fill="#1f2433"/><circle cx="26.6" cy="20.4" r=".7" fill="#fff"/><circle cx="34.6" cy="20.4" r=".7" fill="#fff"/><path d="M26 26 l4 5 l4 -5z" fill="#ff9f2e"/><circle cx="22" cy="27" r="2.4" fill="#ff8fab" opacity=".7"/><circle cx="38" cy="27" r="2.4" fill="#ff8fab" opacity=".7"/><path class="pg-ala1" d="M11 42 q-8 12 -2 22 q4 -8 6 -18z" fill="#1f2433"/><path class="pg-ala2" d="M49 42 q8 12 2 22 q-4 -8 -6 -18z" fill="#1f2433"/><path d="M18 13 q12 -14 24 0 z" fill="#d42c3c"/><path d="M18 13 h24" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M40 6 q8 0 8 8" stroke="#d42c3c" stroke-width="4" fill="none"/><circle cx="48" cy="15" r="3" fill="#fff"/><path d="M16 34 q14 6 28 0 l-2 5 q-12 4 -24 0z" fill="#2f8a5a"/><path d="M38 37 l3 10 l4 -1 l-2 -10z" fill="#2f8a5a"/></g><ellipse cx="22" cy="75" rx="6" ry="3" fill="#ff9f2e"/><ellipse cx="38" cy="75" rx="6" ry="3" fill="#ff9f2e"/></svg><svg class="pinguino pg-b" viewBox="0 0 60 80" style="left:57%"><g class="pg-cuerpo"><ellipse cx="30" cy="48" rx="20" ry="26" fill="#1f2433"/><ellipse cx="30" cy="52" rx="13" ry="20" fill="#fbfbff"/><circle cx="30" cy="22" r="14" fill="#1f2433"/><ellipse cx="30" cy="25" rx="9" ry="8" fill="#fbfbff"/><circle cx="26" cy="21" r="2" fill="#1f2433"/><circle cx="34" cy="21" r="2" fill="#1f2433"/><circle cx="26.6" cy="20.4" r=".7" fill="#fff"/><circle cx="34.6" cy="20.4" r=".7" fill="#fff"/><path d="M26 26 l4 5 l4 -5z" fill="#ff9f2e"/><circle cx="22" cy="27" r="2.4" fill="#ff8fab" opacity=".7"/><circle cx="38" cy="27" r="2.4" fill="#ff8fab" opacity=".7"/><path class="pg-ala1" d="M11 42 q-8 12 -2 22 q4 -8 6 -18z" fill="#1f2433"/><path class="pg-ala2" d="M49 42 q8 12 2 22 q-4 -8 -6 -18z" fill="#1f2433"/><path d="M18 13 q12 -14 24 0 z" fill="#d42c3c"/><path d="M18 13 h24" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M40 6 q8 0 8 8" stroke="#d42c3c" stroke-width="4" fill="none"/><circle cx="48" cy="15" r="3" fill="#fff"/><path d="M16 34 q14 6 28 0 l-2 5 q-12 4 -24 0z" fill="#2f8a5a"/><path d="M38 37 l3 10 l4 -1 l-2 -10z" fill="#2f8a5a"/></g><ellipse cx="22" cy="75" rx="6" ry="3" fill="#ff9f2e"/><ellipse cx="38" cy="75" rx="6" ry="3" fill="#ff9f2e"/></svg><svg class="pinguino pg-c" viewBox="0 0 60 80" style="left:86%"><g class="pg-cuerpo"><ellipse cx="30" cy="48" rx="20" ry="26" fill="#1f2433"/><ellipse cx="30" cy="52" rx="13" ry="20" fill="#fbfbff"/><circle cx="30" cy="22" r="14" fill="#1f2433"/><ellipse cx="30" cy="25" rx="9" ry="8" fill="#fbfbff"/><circle cx="26" cy="21" r="2" fill="#1f2433"/><circle cx="34" cy="21" r="2" fill="#1f2433"/><circle cx="26.6" cy="20.4" r=".7" fill="#fff"/><circle cx="34.6" cy="20.4" r=".7" fill="#fff"/><path d="M26 26 l4 5 l4 -5z" fill="#ff9f2e"/><circle cx="22" cy="27" r="2.4" fill="#ff8fab" opacity=".7"/><circle cx="38" cy="27" r="2.4" fill="#ff8fab" opacity=".7"/><path class="pg-ala1" d="M11 42 q-8 12 -2 22 q4 -8 6 -18z" fill="#1f2433"/><path class="pg-ala2" d="M49 42 q8 12 2 22 q-4 -8 -6 -18z" fill="#1f2433"/><path d="M18 13 q12 -14 24 0 z" fill="#d42c3c"/><path d="M18 13 h24" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M40 6 q8 0 8 8" stroke="#d42c3c" stroke-width="4" fill="none"/><circle cx="48" cy="15" r="3" fill="#fff"/><path d="M16 34 q14 6 28 0 l-2 5 q-12 4 -24 0z" fill="#2f8a5a"/><path d="M38 37 l3 10 l4 -1 l-2 -10z" fill="#2f8a5a"/></g><ellipse cx="22" cy="75" rx="6" ry="3" fill="#ff9f2e"/><ellipse cx="38" cy="75" rx="6" ry="3" fill="#ff9f2e"/></svg>
+    </div>
+    <!-- Colinas nevadas con pinitos -->
+    <svg class="colinas" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 140 C 240 80, 420 170, 720 120 S 1200 70, 1440 130 V220 H0Z" fill="#d9e2ee" opacity=".55"/>
+      <g fill="#1d3a2c">
+        <path d="M150 128 l22 -60 l22 60z"/><path d="M190 132 l16 -44 l16 44z"/>
+        <path d="M1180 108 l24 -66 l24 66z"/><path d="M1225 112 l16 -44 l16 44z"/>
+        <path d="M760 122 l14 -38 l14 38z"/>
+      </g>
+      <path d="M0 175 C 300 130, 520 200, 860 165 S 1260 140, 1440 170 V220 H0Z" fill="#f4f7fb"/>
+    </svg>
+  </section>
+
+  <!-- ============ PANTALLA 2: CALENDARIO ============ -->
+  <section id="calendario" class="pantalla" aria-label="Calendario de adviento">
+    <div id="luces-calendario" class="luces luces-claras" aria-hidden="true"></div>
+
+    <header class="cabecera">
+      <p class="cabecera-etiqueta">Para <span data-nombre></span> · Navidad <span data-anio></span></p>
+      <h1 class="cabecera-titulo" data-titulo></h1>
+      <p class="cabecera-sub" data-subtitulo></p>
+      <div class="cabecera-info">
+        <span id="cuenta" class="pastilla"></span>
+        <span id="progreso" class="pastilla pastilla-suave"></span>
+      </div>
+    </header>
+
+    <main id="puertas" class="puertas"></main>
+
+    <footer class="pie">Hecho con todo mi amor por <span data-remitente></span> &#10084;&#xFE0E;</footer>
+  </section>
+
+  <!-- Ventana que muestra la sorpresa de cada día -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-fondo" data-cerrar></div>
+    <article class="modal-tarjeta" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="modal-cerrar" data-cerrar aria-label="Cerrar">&times;</button>
+      <div id="modal-contenido"></div>
+    </article>
+  </div>
+
+  <!-- Avisos cariñosos (por ejemplo, si intenta abrir una puerta antes de tiempo) -->
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
